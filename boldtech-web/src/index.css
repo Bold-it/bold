@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Base styles */
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Button styles with enhanced effects */
+.btn {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-medium transition-all duration-300;
+    @apply shadow-sm hover:shadow-lg transform hover:-translate-y-0.5;
+}
+
+.btn-primary {
+    @apply bg-primary text-white hover:bg-blue-600;
+    @apply hover:shadow-blue-500/50;
+}
+
+.btn-accent {
+    @apply bg-accent text-white hover:bg-orange-600;
+    @apply hover:shadow-orange-500/50;
+}
+
+.btn-outline {
+    @apply border-2 border-gray-300 text-gray-900 hover:bg-gray-50 hover:border-primary;
+}
+
+/* Layout utilities */
+.container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section {
+    @apply py-16 sm:py-20;
+}
+
+.section-title {
+    @apply font-heading text-3xl sm:text-4xl lg:text-5xl font-bold;
+    background: linear-gradient(135deg, #0057FF 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-subtitle {
+    @apply text-gray-600 mt-3 text-lg max-w-2xl;
+}
+
+/* Card styles with glassmorphism */
+.card {
+    @apply rounded-xl bg-white/80 backdrop-blur-sm border border-gray-100;
+    @apply shadow-lg hover:shadow-2xl transition-all duration-300;
+    @apply hover:-translate-y-1;
+}
+
+.card-gradient {
+    border-radius: 0.75rem;
+    background: linear-gradient(to bottom right, rgb(239 246 255), rgb(250 245 255));
+    border: 1px solid rgb(219 234 254);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transition: all 0.3s;
+}
+
+.card-gradient:hover {
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    transform: translateY(-0.25rem);
+}
+
+/* Gradient text effect */
+.gradient-text {
+    background: linear-gradient(135deg, #0057FF 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Animations */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+    background-size: 1000px 100%;
+}
